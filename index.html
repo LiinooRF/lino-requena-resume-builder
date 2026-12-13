@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- iOS tiñe la barra y la zona de la home indicator con este color;
+         el script de abajo y el toggle lo mantienen al día con el tema -->
+    <meta name="theme-color" content="#151310" />
 
     <script>
       /* Modo claro/oscuro sin parpadeo: aplica el tema guardado (o el del
@@ -15,6 +18,8 @@
             (!t && window.matchMedia("(prefers-color-scheme: light)").matches)
           ) {
             document.documentElement.dataset.theme = "light";
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#f4f1e9");
           }
         } catch (e) {}
       })();

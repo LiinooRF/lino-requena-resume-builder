@@ -1449,11 +1449,23 @@ html[data-theme="light"] .cv-interactive .cv-nav-tema svg {
 .cv-interactive .cv-footer {
   border-top: none;
 }
+/* El fondo del documento: iOS toma este color para la barra superior y la
+   zona de la home indicator (si se queda en blanco default, asoman franjas
+   blancas arriba y abajo). Sigue el tema del CV por data-theme. */
+html {
+  background-color: #151310;
+}
+html[data-theme="light"] {
+  background-color: #f4f1e9;
+}
+
 .cv-interactive .cv-footer-slab {
   position: relative;
   background: var(--cv-accent);
   border-radius: 28px 28px 0 0;
   color: #151310;
+  /* la losa verde cubre tambien la zona segura del iPhone */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .cv-interactive .cv-footer-slab-in {
   max-width: 72rem;

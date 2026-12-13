@@ -77,7 +77,12 @@ const GRUPOS: { label: string; clase: string; items: string[] }[] = [
 
 // Caida calma, sin rebote: tween con ease de asentamiento y offset alto y
 // distinto por chip. Al entrar la seccion al viewport, todo cae y queda
-// quieto. Cada pieza es arrastrable dentro del contenedor de la seccion.
+// quieto. Cada pieza es arrastrable SOLO con puntero fino: en movil el
+// drag de touch se peleaba con el scroll y la seccion se trababa.
+const ARRASTRE =
+  typeof window !== "undefined" &&
+  window.matchMedia("(pointer: fine)").matches;
+
 const Chip = ({
   label,
   index,
@@ -98,7 +103,7 @@ const Chip = ({
       initial={{ y: -caida, opacity: 0 }}
       animate={enVista ? { y: 0, opacity: 1 } : undefined}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: index * 0.035 }}
-      drag
+      drag={ARRASTRE}
       dragConstraints={constraints}
       dragElastic={0.08}
       dragMomentum={false}

@@ -27,6 +27,10 @@ const CVNav = () => {
     setClaro(nuevo);
     if (nuevo) document.documentElement.dataset.theme = "light";
     else delete document.documentElement.dataset.theme;
+    // iOS tiñe su barra con esta meta: mantenerla al dia con el tema
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", nuevo ? "#f4f1e9" : "#151310");
     try {
       localStorage.setItem("cv-tema", nuevo ? "light" : "dark");
     } catch {
