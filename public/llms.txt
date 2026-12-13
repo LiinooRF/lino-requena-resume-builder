@@ -97,14 +97,14 @@ Cosas sueltas que también salieron de estas manos.
 
 ## Stack
 
-- Infraestructura: VPS, Docker, Dokploy, CI/CD, Nginx, Traefik, Cloudflare, Vercel, Linux
+- Infraestructura: VPS, Docker, Dokploy, CI/CD, Nginx, Traefik, Cloudflare, Vercel, AWS, Linux
 - IA y agentes: Vercel AI SDK, Gemini ADK, OpenRouter, n8n, Agentes LLM,
   Voz automatizada, Prompting aplicado
 - Observabilidad: Sentry, Grafana, Monitoreo y alertas, Healthchecks
 - Bases de datos: PostgreSQL, Oracle, SQL Server, Redis, Supabase
 - Lenguajes: TypeScript, Node.js, React, Python, Java, Tailwind CSS
 - Integraciones: WhatsApp Business API, APIs de Meta, Telegram, Chatwoot, Pipedrive,
-  Mailgun
+  Mailgun, Resend, Brevo
 - Web y ads: SEO, AEO, Meta Ads (Instagram/Facebook), WordPress, HTML/CSS
 
 ## Hablemos

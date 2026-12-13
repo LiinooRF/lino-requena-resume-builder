@@ -15,6 +15,7 @@ const GRUPOS: { label: string; clase: string; items: string[] }[] = [
       "Traefik",
       "Cloudflare",
       "Vercel",
+      "AWS",
       "Linux",
     ],
   },
@@ -63,6 +64,8 @@ const GRUPOS: { label: string; clase: string; items: string[] }[] = [
       "Chatwoot",
       "Pipedrive",
       "Mailgun",
+      "Resend",
+      "Brevo",
     ],
   },
   {

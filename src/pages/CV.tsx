@@ -136,6 +136,7 @@ const skills = [
       "Traefik",
       "Cloudflare (firewall, DNS, WAF)",
       "Vercel",
+      "AWS",
     ],
   },
   {
@@ -171,6 +172,8 @@ const skills = [
       "Chatwoot",
       "Pipedrive",
       "Mailgun",
+      "Resend",
+      "Brevo",
     ],
   },
   {
