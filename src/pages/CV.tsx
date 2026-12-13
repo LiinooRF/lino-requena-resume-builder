@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Mail,
@@ -174,7 +175,14 @@ const skills = [
   },
   {
     label: "Web & Posicionamiento",
-    items: ["SEO", "AEO", "Landings de conversión", "WordPress", "HTML/CSS"],
+    items: [
+      "SEO",
+      "AEO",
+      "Meta Ads (Instagram/Facebook)",
+      "Landings de conversión",
+      "WordPress",
+      "HTML/CSS",
+    ],
   },
 ];
 
@@ -182,7 +190,15 @@ const skills = [
 // el contenido de esta pagina.
 const PDF_URL = "/cv-lino-requena.pdf";
 
+// El correo no va en el HTML estatico (bots). Se arma por piezas y se
+// muestra con un clic; el PDF oficial se genera desde la pagina principal.
 const CV = () => {
+  const [correoVisible, setCorreoVisible] = useState(false);
+  const correo = ["linitoo", "icloud.com"].join("@");
+  const [telVisible, setTelVisible] = useState(false);
+  const telefono = ["+56 9 ", "3702 ", "9093"].join("");
+  const telHref = "tel:+569" + telefono.replace(/\D/g, "").slice(3);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Nav - hidden on print */}
@@ -250,14 +266,34 @@ const CV = () => {
           </div>
 
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground mt-4 cv-contact">
-            <a href="mailto:linitoo@icloud.com" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
-              <Mail className="w-3.5 h-3.5" /> linitoo@icloud.com
-            </a>
-            <a href="tel:+56937029093" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
-              <Phone className="w-3.5 h-3.5" /> +56 9 3702 9093
-            </a>
+            {correoVisible ? (
+              <a href={`mailto:${correo}`} className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+                <Mail className="w-3.5 h-3.5" /> {correo}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setCorreoVisible(true)}
+                className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" /> Mostrar correo
+              </button>
+            )}
+            {telVisible ? (
+              <a href={telHref} className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+                <Phone className="w-3.5 h-3.5" /> {telefono}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setTelVisible(true)}
+                className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" /> Mostrar teléfono
+              </button>
+            )}
             <span className="inline-flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5" /> Santiago, Chile
+              <MapPin className="w-3.5 h-3.5" /> Venezolano · Santiago, Chile
             </span>
             <a href="https://github.com/LiinooRF" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
               <Globe className="w-3.5 h-3.5" /> github.com/LiinooRF

@@ -108,8 +108,8 @@
   body {
     background: white !important;
     color: #1a1a1a !important;
-    font-size: 8.5pt !important;
-    line-height: 1.3 !important;
+    font-size: 8pt !important;
+    line-height: 1.28 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -171,6 +171,11 @@
     font-size: 7.8pt !important;
   }
 
+  /* una sola hoja: la linea secundaria del badge sobra en papel */
+  .cv-meta-badge p:last-child {
+    display: none !important;
+  }
+
   .cv-job {
     padding-left: 7px !important;
     break-inside: avoid;
@@ -202,6 +207,48 @@
   h3 {
     break-after: avoid;
     break-inside: avoid;
+  }
+
+  /* el CV clasico debe caber en UNA hoja: las secciones respiran menos
+     en papel (en pantalla quedan igual) */
+  .cv-profile,
+  .cv-columns section {
+    margin-bottom: 8px !important;
+  }
+  .cv-columns section:last-child {
+    margin-bottom: 0 !important;
+  }
+  main > hr {
+    margin-bottom: 8px !important;
+  }
+  .cv-col-left .space-y-4 > * + * {
+    margin-top: 8px !important;
+  }
+  .cv-col-right .space-y-2\.5 > * + * {
+    margin-top: 6px !important;
+  }
+  .cv-col-right .space-y-3 > * + * {
+    margin-top: 6px !important;
+  }
+  .cv-col-right .space-y-2 > * + * {
+    margin-top: 4px !important;
+  }
+  /* etiquetas de grupo de skills, mas pegadas a sus chips */
+  .cv-col-right .space-y-3 h3 {
+    margin-bottom: 2px !important;
+  }
+  .cv-col-right .cv-section-title {
+    margin-bottom: 2px !important;
+  }
+  .cv-chips li {
+    padding: 0 3px !important;
+    font-size: 6.5pt !important;
+  }
+  .cv-profile {
+    line-height: 1.22 !important;
+  }
+  .cv-col-right .space-y-3 > div {
+    margin-bottom: 4px !important;
   }
 
   /* si alguna vez pasa a dos hojas, que nunca corte a media entrada
@@ -317,5 +364,1543 @@
 
   .bg-muted\/30 {
     background: #f5f5f5 !important;
+  }
+}
+
+/* ============================================================
+   CV interactivo (/) — Lino Requena
+   Tokens y piezas propias de la pagina nueva, aisladas bajo
+   .cv-interactive para no tocar los tokens shadcn de /cv y
+   /linotech. Paleta: negro calido + crema + verde apagado.
+   ============================================================ */
+
+.cv-interactive {
+  --cv-bg: #151310;
+  --cv-surface: #1e1b17;
+  --cv-surface-2: #26221d;
+  --cv-line: rgba(240, 234, 222, 0.08);
+  --cv-line-strong: rgba(240, 234, 222, 0.16);
+  --cv-text: #f0eade;
+  --cv-text-2: #b7b0a3;
+  --cv-muted: #7e786c;
+  --cv-accent: #25d366; /* verde WhatsApp, 9.4:1 sobre --cv-bg */
+  --cv-accent-text: #25d366; /* el verde como TEXTO; en claro se oscurece */
+  --cv-bubble-ia: #1f3a2b;
+
+  background: var(--cv-bg);
+  color: var(--cv-text);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   MODO CLARO — toggle en la nav escribe html[data-theme="light"]
+   (script en index.html lo aplica antes del primer paint; el
+   tema queda en localStorage "cv-tema"). El papel del PDF ya
+   nace claro: este modo acerca la pantalla al papel.
+   ============================================================ */
+html[data-theme="light"] .cv-interactive {
+  --cv-bg: #f4f1e9;
+  --cv-surface: #ece8dd;
+  --cv-surface-2: #e3ded1;
+  --cv-line: rgba(32, 29, 24, 0.1);
+  --cv-line-strong: rgba(32, 29, 24, 0.2);
+  --cv-text: #211e19;
+  --cv-text-2: #56514a;
+  --cv-muted: #8a847a;
+  --cv-accent-text: #0d7a42; /* verde legible sobre crema, ~4.8:1 */
+  --cv-bubble-ia: #dcf3e4;
+  color-scheme: light;
+}
+html[data-theme="light"] .cv-interactive .cv-nav {
+  background: linear-gradient(
+    rgba(244, 241, 233, 0.92),
+    rgba(244, 241, 233, 0.78)
+  );
+}
+html[data-theme="light"] .cv-interactive .cv-nav-pill,
+html[data-theme="light"] .cv-interactive .cv-nav-burger,
+html[data-theme="light"] .cv-interactive .cv-nav-tema {
+  background: rgba(255, 253, 248, 0.75);
+}
+html[data-theme="light"] .cv-interactive .cv-nav-link:hover {
+  background: rgba(32, 29, 24, 0.06);
+}
+html[data-theme="light"] .cv-interactive .cv-drawer-overlay {
+  background: rgba(32, 29, 24, 0.35);
+}
+html[data-theme="light"] .cv-interactive .cv-band {
+  background-image: radial-gradient(
+    rgba(32, 29, 24, 0.05) 1px,
+    transparent 1px
+  );
+}
+html[data-theme="light"] .cv-interactive .cv-chat {
+  box-shadow: 0 14px 36px -26px rgba(32, 29, 24, 0.35);
+}
+html[data-theme="light"] .cv-interactive .cv-btn-primary:hover {
+  background: #3a352e;
+}
+
+/* isotipos de los productos (IAxTi, VoxTi Labs) junto al título */
+.cv-interactive .cv-producto-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* pastilla de publicación en Google Play (SentryCore) */
+.cv-interactive .cv-play-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cv-text);
+  background: var(--cv-surface-2);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.cv-interactive .cv-play-badge:hover {
+  border-color: var(--cv-accent);
+  color: var(--cv-accent-text);
+}
+
+/* las banderas ondeando, pie del hero */
+.cv-interactive .cv-banderas {
+  max-width: 540px;
+  margin: 14px auto 0;
+  padding: 0 24px;
+}
+.cv-interactive .cv-banderas canvas {
+  display: block;
+  cursor: pointer;
+}
+.cv-interactive .cv-banderas .cv-caption {
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* el fantasmita: acompana toda la pagina, mira al cursor, celebra el clic.
+   Sobre la losa verde del footer se dibuja en tinta (ver Fantasmita.tsx). */
+.cv-interactive .cv-fantasmita {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  width: 56px;
+  height: 70px;
+  z-index: 30;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+@media (max-width: 640px) {
+  .cv-interactive .cv-fantasmita {
+    width: 40px;
+    height: 50px;
+    right: 10px;
+    bottom: 12px;
+  }
+}
+
+/* --- stack: un color por tipo. El chip se lleva el color consigo al
+       arrastrar (la variable hereda del grupo). --- */
+.cv-interactive .cv-stack-inf {
+  --stack-c: #e29a4d; /* ámbar: racks y servidores */
+}
+.cv-interactive .cv-stack-ia {
+  --stack-c: #a08bfa; /* violeta: IA */
+}
+.cv-interactive .cv-stack-obs {
+  --stack-c: #4dc3e2; /* cian: telemetría */
+}
+.cv-interactive .cv-stack-db {
+  --stack-c: #e26d9a; /* rosa: datos */
+}
+.cv-interactive .cv-stack-lang {
+  --stack-c: #d9c04d; /* amarillo: lenguajes */
+}
+.cv-interactive .cv-stack-int {
+  --stack-c: #25d366; /* verde WhatsApp: integraciones */
+}
+.cv-interactive .cv-stack-web {
+  --stack-c: #6f9bef; /* azul: web y buscadores */
+}
+.cv-interactive .cv-stack-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cv-interactive .cv-stack-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--stack-c, var(--cv-accent));
+  flex-shrink: 0;
+}
+
+/* --- sello Meta dual: texto oscuro (claro y PDF) vs. blanco con badge
+       azul (oscuro). Print SIEMPRE usa la versión de texto oscuro. --- */
+.cv-interactive .cv-meta-img-light {
+  display: none;
+}
+html[data-theme="light"] .cv-interactive .cv-meta-img-dark {
+  display: none;
+}
+html[data-theme="light"] .cv-interactive .cv-meta-img-light {
+  display: block;
+}
+@media print {
+  .cv-interactive .cv-meta-img-dark {
+    display: none !important;
+  }
+  .cv-interactive .cv-meta-img-light {
+    display: block !important;
+    /* en papel el sello va más chico: la página 1 debe seguir completa */
+    width: 62%;
+  }
+  .cv-interactive .cv-objetivo {
+    font-size: 9.5pt;
+    margin-top: 4pt !important;
+  }
+  .cv-interactive .cv-producto-logo {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* --- el objetivo: llegar a DevOps pro --- */
+.cv-interactive .cv-objetivo {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--cv-accent);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cv-text-2);
+  max-width: 640px;
+}
+.cv-interactive .cv-objetivo-tag {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cv-accent-text);
+  margin-bottom: 4px;
+}
+
+/* --- VoxIA: la llamada en curso, dibujada --- */
+.cv-interactive .cv-voz {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--cv-muted);
+}
+.cv-interactive .cv-voz-rec {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--cv-accent);
+  flex-shrink: 0;
+}
+.cv-interactive .cv-voz-barras {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  margin-left: auto;
+}
+.cv-interactive .cv-voz-barras i {
+  width: 3px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--cv-accent);
+  opacity: 0.85;
+}
+
+/* --- SentryCore: la ronda NFC, dibujada --- */
+.cv-interactive .cv-ruta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2px;
+  margin-top: 14px;
+}
+.cv-interactive .cv-ruta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-line-strong);
+  z-index: 1;
+}
+.cv-interactive .cv-ruta-linea {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1px;
+  background: var(--cv-line-strong);
+}
+.cv-interactive .cv-ruta-dot {
+  position: absolute;
+  top: 50%;
+  left: 2%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: var(--cv-accent);
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-interactive .cv-voz-rec {
+    animation: cv-pulso 1.6s ease-in-out infinite;
+  }
+  .cv-interactive .cv-voz-barras i {
+    animation: cv-eq 1.1s ease-in-out infinite;
+  }
+  .cv-interactive .cv-voz-barras i:nth-child(1) { animation-delay: -0.05s; }
+  .cv-interactive .cv-voz-barras i:nth-child(2) { animation-delay: -0.25s; }
+  .cv-interactive .cv-voz-barras i:nth-child(3) { animation-delay: -0.45s; }
+  .cv-interactive .cv-voz-barras i:nth-child(4) { animation-delay: -0.65s; }
+  .cv-interactive .cv-voz-barras i:nth-child(5) { animation-delay: -0.85s; }
+  .cv-interactive .cv-voz-barras i:nth-child(6) { animation-delay: -0.35s; }
+  .cv-interactive .cv-voz-barras i:nth-child(7) { animation-delay: -0.55s; }
+  .cv-interactive .cv-ruta-dot {
+    animation: cv-ronda 4.5s linear infinite;
+  }
+}
+@keyframes cv-pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes cv-eq {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+@keyframes cv-ronda {
+  0% { left: 2%; }
+  100% { left: 93%; }
+}
+
+/* --- Proyectos: expediente de casos, no grid de tarjetas --- */
+.cv-interactive .cv-caso {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 8px;
+  border-top: 1px solid var(--cv-line);
+  transition: background 160ms ease;
+}
+.cv-interactive .cv-caso:last-child {
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-interactive .cv-caso:hover {
+  background: color-mix(in srgb, var(--cv-text) 4%, transparent);
+}
+.cv-interactive .cv-caso-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--cv-muted);
+  padding-top: 3px;
+  transition: color 160ms ease;
+}
+.cv-interactive .cv-caso:hover .cv-caso-num {
+  color: var(--cv-accent-text);
+}
+.cv-interactive .cv-caso-titulo {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cv-text);
+  line-height: 1.35;
+}
+@media (max-width: 640px) {
+  .cv-interactive .cv-caso {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 4px;
+  }
+  .cv-interactive .cv-caso-num {
+    padding-top: 0;
+    font-size: 12px;
+  }
+}
+
+.cv-interactive ::selection {
+  background: rgba(37, 211, 102, 0.28);
+  color: var(--cv-text);
+}
+
+/* --- tipografia utilitaria de la pagina --- */
+.cv-interactive .cv-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.cv-interactive .cv-display {
+  font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* --- nav: marca con pixel verde + pastilla de enlaces --- */
+.cv-interactive .cv-nav {
+  background: linear-gradient(rgba(21, 19, 16, 0.9), rgba(21, 19, 16, 0.74));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: none;
+}
+.cv-interactive .cv-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cv-text);
+  transition: color 160ms ease;
+}
+.cv-interactive .cv-nav-marca {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--cv-accent);
+  flex: none;
+}
+.cv-interactive .cv-nav-brand:hover {
+  color: var(--cv-text-2);
+}
+.cv-interactive .cv-nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  background: rgba(38, 34, 29, 0.72);
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+}
+.cv-interactive .cv-nav-link {
+  font-size: 13.5px;
+  color: var(--cv-text-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+.cv-interactive .cv-nav-link:hover {
+  color: var(--cv-text);
+  background: rgba(240, 234, 222, 0.06);
+}
+.cv-interactive .cv-nav-burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--cv-line);
+  background: rgba(38, 34, 29, 0.72);
+  color: var(--cv-text-2);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+/* botón claro/oscuro: misma píldora del burger, gira al cambiar */
+.cv-interactive .cv-nav-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--cv-line);
+  background: rgba(38, 34, 29, 0.72);
+  color: var(--cv-text-2);
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cv-interactive .cv-nav-tema:hover {
+  border-color: var(--cv-line-strong);
+  color: var(--cv-text);
+}
+.cv-interactive .cv-nav-tema:active {
+  transform: scale(0.88) rotate(-90deg);
+}
+.cv-interactive .cv-nav-tema svg {
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-theme="light"] .cv-interactive .cv-nav-tema svg {
+  transform: rotate(180deg);
+}
+.cv-interactive .cv-nav-burger:hover {
+  border-color: var(--cv-line-strong);
+  color: var(--cv-text);
+}
+/* el breakpoint se maneja aqui porque .cv-nav-burger (display inline-flex)
+   le gana la especificidad a la utilidad md:hidden */
+@media (min-width: 768px) {
+  .cv-interactive .cv-nav-burger {
+    display: none;
+  }
+}
+
+/* --- drawer movil --- */
+.cv-interactive .cv-drawer-overlay {
+  background: rgba(10, 9, 7, 0.55);
+}
+.cv-interactive .cv-drawer-panel {
+  background: var(--cv-surface);
+  border-left: 1px solid var(--cv-line);
+}
+.cv-interactive .cv-drawer-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 15px;
+  color: var(--cv-text-2);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.cv-interactive .cv-drawer-link:hover {
+  background: var(--cv-surface-2);
+  color: var(--cv-text);
+}
+
+/* --- botones --- */
+.cv-interactive .cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 12px 20px;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, transform 180ms ease;
+}
+.cv-interactive .cv-btn-sm {
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.cv-interactive .cv-btn-primary {
+  background: var(--cv-text);
+  color: var(--cv-bg);
+}
+.cv-interactive .cv-btn-primary:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.cv-interactive .cv-btn-ghost {
+  border: 1px solid var(--cv-line-strong);
+  color: var(--cv-text-2);
+}
+.cv-interactive .cv-btn-ghost:hover {
+  color: var(--cv-text);
+  border-color: rgba(240, 234, 222, 0.3);
+}
+
+/* --- hero --- */
+.cv-interactive .cv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cv-text-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.cv-interactive .cv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+  display: inline-block;
+  flex: none;
+}
+.cv-interactive .cv-hero-h1 {
+  font-weight: 700;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--cv-text);
+  margin-top: 20px;
+}
+.cv-interactive .cv-hero-word {
+  display: block;
+}
+.cv-interactive .cv-hero-chip-line {
+  margin-top: 22px;
+  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cv-text);
+}
+.cv-interactive .cv-hero-chip {
+  display: inline-block;
+  background: var(--cv-accent);
+  color: #151310;
+  padding: 3px 16px 7px;
+  border-radius: 12px;
+}
+.cv-interactive .cv-hero-sub {
+  margin: 22px 0 0;
+  max-width: 36rem;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--cv-text-2);
+  text-wrap: pretty;
+}
+
+/* botones de redes del hero: pastillas grandes con nombre */
+.cv-interactive .cv-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.cv-interactive .cv-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border: 1.5px solid var(--cv-line-strong);
+  border-radius: 999px;
+  color: var(--cv-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+.cv-interactive .cv-social-btn:hover {
+  border-color: var(--cv-accent);
+  background: var(--cv-surface-2);
+  transform: translateY(-2px);
+}
+
+.cv-interactive .cv-meta-row {
+  margin-top: 48px;
+  color: var(--cv-muted);
+  font-size: 11.5px;
+}
+
+/* entrada del hero, una sola vez y solo si no hay preferencia de movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-interactive .cv-hero-word,
+  .cv-interactive .cv-hero-chip-line,
+  .cv-interactive .cv-hero-sub {
+    animation: cv-subir 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .cv-interactive .cv-hero-word-2 {
+    animation-delay: 110ms;
+  }
+  .cv-interactive .cv-hero-chip-line {
+    animation-delay: 230ms;
+  }
+  .cv-interactive .cv-hero-sub {
+    animation-delay: 320ms;
+  }
+  .cv-interactive .cv-hero-chip {
+    animation: cv-chip-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes cv-subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cv-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- secciones --- */
+.cv-interactive .cv-section {
+  padding: 96px 0;
+  border-top: 1px solid var(--cv-line);
+}
+.cv-interactive section[id] {
+  scroll-margin-top: 84px;
+}
+.cv-interactive .cv-kicker {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cv-text-2);
+  letter-spacing: 0.02em;
+}
+.cv-interactive .cv-kicker .cv-num {
+  color: var(--cv-accent-text);
+}
+
+/* titulo monumental de cada seccion */
+.cv-interactive .cv-titulo {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--cv-text);
+}
+.cv-interactive .cv-titulo::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--cv-accent);
+}
+
+/* bandas: secciones con superficie propia y textura de puntos, para que
+   ninguna flote en el vacio */
+.cv-interactive .cv-band {
+  border-top: none !important;
+  border-bottom: 1px solid var(--cv-line);
+  background-color: var(--cv-surface);
+  background-image: radial-gradient(
+    rgba(240, 234, 222, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+@media (max-width: 640px) {
+  .cv-interactive .cv-section {
+    padding: 72px 0;
+  }
+}
+.cv-interactive .cv-bajada {
+  margin-top: 14px;
+  font-size: 16.5px;
+  color: var(--cv-text-2);
+}
+.cv-interactive .cv-bajada-mono {
+  margin-top: 12px;
+  color: var(--cv-muted);
+  font-size: 12px;
+}
+.cv-interactive .cv-lead {
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--cv-text-2);
+  max-width: 42rem;
+  text-wrap: pretty;
+}
+.cv-interactive .cv-texto {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--cv-text-2);
+  text-wrap: pretty;
+}
+.cv-interactive .cv-caption {
+  font-size: 11.5px;
+  color: var(--cv-muted);
+  line-height: 1.55;
+}
+
+/* --- reveal (patron useScrollReveal/RevealSection de CurriculumPage) --- */
+.cv-interactive .cv-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+.cv-interactive .cv-reveal.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- tarjetas --- */
+.cv-interactive .cv-card {
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-line-strong);
+  border-radius: 16px;
+}
+.cv-interactive .cv-producto-titulo {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cv-text);
+}
+
+/* --- links --- */
+.cv-interactive .cv-link {
+  font-size: 13px;
+  color: var(--cv-text-2);
+  transition: color 160ms ease;
+}
+.cv-interactive .cv-link:hover {
+  color: var(--cv-text);
+}
+.cv-interactive .cv-email {
+  font-size: clamp(1.15rem, 3.4vw, 1.6rem);
+  color: var(--cv-text);
+  transition: color 160ms ease;
+  word-break: break-all;
+}
+.cv-interactive .cv-email:hover {
+  color: var(--cv-accent-text);
+}
+.cv-interactive .cv-ok {
+  color: var(--cv-accent-text);
+}
+
+/* --- chat IAxTi --- */
+.cv-interactive .cv-chat {
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-line);
+  border-radius: 14px;
+  padding: 20px;
+  /* unica sombra de la pagina: suave, solo el marco del chat */
+  box-shadow: 0 14px 36px -22px rgba(0, 0, 0, 0.6);
+}
+.cv-interactive .cv-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--cv-line);
+  color: var(--cv-text-2);
+  font-size: 12px;
+}
+.cv-interactive .cv-chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cv-interactive .cv-bubble {
+  max-width: 84%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.cv-interactive .cv-bubble.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cv-interactive .cv-bubble-in {
+  align-self: flex-start;
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-line);
+  color: var(--cv-text);
+  border-top-left-radius: 4px;
+}
+.cv-interactive .cv-bubble-ia {
+  align-self: flex-end;
+  background: var(--cv-bubble-ia);
+  border: 1px solid rgba(37, 211, 102, 0.18);
+  color: var(--cv-text);
+  border-top-right-radius: 4px;
+}
+.cv-interactive .cv-typing {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-line);
+  border-radius: 12px;
+  border-top-left-radius: 4px;
+}
+.cv-interactive .cv-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cv-muted);
+  animation: cv-dot 1.1s ease-in-out infinite;
+}
+.cv-interactive .cv-typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.cv-interactive .cv-typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes cv-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* --- historia: libro mayor vertical --- */
+.cv-interactive .cv-linea {
+  border-top: 1px solid var(--cv-line);
+}
+.cv-interactive .cv-hito-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-interactive .cv-hito-tag {
+  color: var(--cv-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-top: 5px;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .cv-interactive .cv-hito-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .cv-interactive .cv-hito-tag {
+    display: none;
+  }
+}
+.cv-interactive .cv-hito-hoy {
+  border-left: 2px solid var(--cv-accent);
+  padding-left: 14px;
+}
+.cv-interactive .cv-hito-hoy .cv-anio {
+  color: var(--cv-accent-text);
+}
+.cv-interactive .cv-anio {
+  font-size: 13px;
+  color: var(--cv-text-2);
+  padding-top: 3px;
+}
+.cv-interactive .cv-anio-hoy {
+  color: var(--cv-accent-text);
+}
+.cv-interactive .cv-hito-titulo {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cv-text);
+}
+.cv-interactive .cv-hito-detalle {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--cv-text-2);
+}
+.cv-interactive .cv-flyer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cv-interactive .cv-flyer .cv-caption {
+  margin-top: 0;
+}
+.cv-interactive .cv-flyer img {
+  width: 64px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--cv-line);
+  display: block;
+  transition: border-color 180ms ease;
+}
+.cv-interactive .cv-flyer:hover img {
+  border-color: var(--cv-line-strong);
+}
+.cv-interactive .cv-edu {
+  color: var(--cv-text-2);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* --- stack --- */
+.cv-interactive .cv-stack-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--cv-muted);
+  margin-bottom: 12px;
+}
+.cv-interactive .cv-stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cv-interactive .cv-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--cv-text-2);
+  background: var(--cv-surface-2);
+  border: 1px solid var(--cv-line);
+  border-radius: 7px;
+  padding: 8px 11px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.cv-interactive .cv-chip.dragging {
+  border-color: var(--cv-accent);
+  color: var(--cv-text);
+  cursor: grabbing;
+  position: relative;
+  z-index: 5;
+}
+/* color por grupo: cada chip hereda --stack-c del grupo y se lleva el
+   color consigo al arrastrar. Va después de la base para ganarla. */
+.cv-interactive .cv-chip {
+  background: color-mix(in srgb, var(--stack-c, transparent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--stack-c, transparent) 60%, transparent);
+}
+
+/* --- footer: losa verde monumental --- */
+.cv-interactive .cv-footer {
+  border-top: none;
+}
+.cv-interactive .cv-footer-slab {
+  position: relative;
+  background: var(--cv-accent);
+  border-radius: 28px 28px 0 0;
+  color: #151310;
+}
+.cv-interactive .cv-footer-slab-in {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+.cv-interactive .cv-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.cv-interactive .cv-footer-cta {
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.cv-interactive .cv-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  background: #151310;
+  color: #f0eade;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 160ms ease;
+}
+.cv-interactive .cv-footer-btn:hover {
+  transform: translateY(-2px);
+}
+.cv-interactive .cv-footer-cols {
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.cv-interactive .cv-footer-col-h {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 14px;
+}
+.cv-interactive .cv-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #151310;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 4px 0;
+}
+.cv-interactive .cv-footer-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* las de "En la red" van gordas: pastillas con borde de tinta */
+.cv-interactive .cv-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  margin: 6px 6px 0 0;
+  border: 1.5px solid rgba(21, 19, 16, 0.4);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cv-interactive .cv-footer-pill:hover {
+  background: rgba(21, 19, 16, 0.08);
+  text-decoration: none;
+}
+.cv-interactive .cv-footer-reloj {
+  margin-top: 18px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.cv-interactive .cv-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(21, 19, 16, 0.25);
+  margin-top: 48px;
+  padding-top: 20px;
+  font-size: 11.5px;
+}
+.cv-interactive .cv-footer-arriba {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #151310;
+  border: 1px solid rgba(21, 19, 16, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.cv-interactive .cv-footer-arriba:hover {
+  background: rgba(21, 19, 16, 0.08);
+}
+.cv-interactive .cv-footer-line {
+  font-size: 13.5px;
+  color: var(--cv-muted);
+}
+/* pie de pagina solo para el PDF (la losa no imprime) */
+.cv-print-block {
+  display: none;
+}
+.cv-interactive .cv-footer-giant-wrap {
+  overflow: hidden;
+}
+.cv-interactive .cv-footer-giant {
+  font-weight: 700;
+  font-size: clamp(8rem, 27vw, 26rem);
+  line-height: 0.72;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  margin-top: 24px;
+  margin-bottom: -0.14em; /* el nombre muere recortado por el borde */
+  color: #151310;
+}
+
+/* sticker circular giratorio, asomado al borde de la losa */
+.cv-interactive .cv-sticker {
+  position: absolute;
+  top: -38px;
+  right: 6%;
+  width: 118px;
+  height: 118px;
+  z-index: 6;
+}
+.cv-interactive .cv-sticker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cv-interactive .cv-sticker-text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  fill: #151310;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-interactive .cv-sticker svg {
+    animation: cv-girar 26s linear infinite;
+  }
+}
+@keyframes cv-girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- foco visible y discreto --- */
+.cv-interactive a:focus-visible,
+.cv-interactive button:focus-visible {
+  outline: 1.5px solid var(--cv-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-interactive .cv-reveal,
+  .cv-interactive .cv-bubble {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cv-interactive .cv-typing i {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   PRINT del CV interactivo: el PDF se genera imprimiendo /.
+   Tokens invertidos (fondo blanco, texto oscuro, accent
+   #1B8A55), todo estatico y fluyendo sin cortes raros.
+   ============================================================ */
+/* utilidad inversa de cv-print-hide: solo se ve al imprimir
+   (el Stack tiene una bajada para pantalla y otra para papel) */
+.cv-print-show {
+  display: none;
+}
+
+/* placa clara donde vive el logo oscuro de Meta Tech Provider */
+.cv-interactive .cv-placa {
+  background: #f0eade;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+@media print {
+  .cv-interactive .cv-print-show {
+    display: inline !important;
+  }
+
+  .cv-interactive {
+    background: #fff !important;
+    color: #151310 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  /* lo interactivo desaparece; lo demas queda como transcripcion */
+  .cv-interactive .cv-nav,
+  .cv-interactive .cv-drawer,
+  .cv-interactive .cv-typing,
+  .cv-interactive .cv-print-hide {
+    display: none !important;
+  }
+
+  /* sin animaciones ni arrastres: cada cosa en su sitio natural */
+  .cv-interactive .cv-reveal,
+  .cv-interactive .cv-bubble,
+  .cv-interactive .cv-chip {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* el contenedor ya no necesita aire (la pagina trae margenes A4) */
+  .cv-interactive .px-6 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* ritmo vertical compacto */
+  .cv-interactive .mt-10,
+  .cv-interactive .mt-8 {
+    margin-top: 9pt !important;
+  }
+  .cv-interactive .mt-6 {
+    margin-top: 7pt !important;
+  }
+  .cv-interactive .mt-4,
+  .cv-interactive .mt-3 {
+    margin-top: 4pt !important;
+  }
+  .cv-interactive .mt-2 {
+    margin-top: 2pt !important;
+  }
+
+  /* hero compacto */
+  .cv-interactive .cv-hero {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .cv-interactive .cv-hero div {
+    padding: 0 !important;
+  }
+
+  /* el footer no se lleva una pagina entera */
+  .cv-interactive .cv-footer {
+    margin-top: 10pt !important;
+    padding: 0 !important;
+    border-top: none !important;
+  }
+  .cv-interactive .cv-footer > div {
+    padding: 0 !important;
+  }
+  .cv-interactive .cv-print-block {
+    display: block !important;
+  }
+  .cv-interactive .cv-hero-h1 {
+    font-size: 19pt !important;
+    line-height: 1.15 !important;
+    margin-top: 8pt !important;
+    letter-spacing: 0 !important;
+  }
+  .cv-interactive .cv-hero-word {
+    display: inline !important;
+  }
+  .cv-interactive .cv-hero-chip-line {
+    font-size: 13pt !important;
+    margin-top: 4pt !important;
+  }
+  .cv-interactive .cv-hero-sub {
+    font-size: 10.5pt !important;
+    margin-top: 6pt !important;
+  }
+  .cv-interactive .cv-status {
+    font-size: 8pt !important;
+  }
+  .cv-interactive .cv-meta-row {
+    margin-top: 8pt !important;
+    font-size: 8pt !important;
+  }
+
+  /* secciones compactas; cortan solo entre tarjetas, no a mitad */
+  .cv-interactive .cv-section {
+    padding: 10pt 0 !important;
+    border-top: 1px solid #d8d3c8 !important;
+    break-inside: auto;
+  }
+  .cv-interactive .cv-kicker {
+    display: inline !important;
+    font-size: 9pt !important;
+    margin: 0 6pt 0 0 !important;
+  }
+  .cv-interactive .cv-titulo {
+    display: inline !important;
+    font-size: 12pt !important;
+    margin: 0 !important;
+    letter-spacing: 0 !important;
+  }
+  .cv-interactive .cv-titulo::after {
+    display: none !important;
+  }
+  .cv-interactive .cv-band {
+    border-bottom: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  .cv-interactive .cv-hito-hoy {
+    padding-left: 8pt !important;
+  }
+  .cv-interactive .cv-bajada,
+  .cv-interactive .cv-lead {
+    font-size: 10.5pt !important;
+    margin-top: 3pt !important;
+  }
+  .cv-interactive .cv-texto {
+    font-size: 10pt !important;
+  }
+  .cv-interactive .cv-bajada-mono {
+    margin-top: 3pt !important;
+    font-size: 8pt !important;
+  }
+  .cv-interactive .cv-mono {
+    font-size: 8.5pt !important;
+  }
+  .cv-interactive .cv-caption {
+    font-size: 8pt !important;
+  }
+
+  /* superficies claras con hairlines imprimibles */
+  .cv-interactive .cv-card,
+  .cv-interactive .cv-chat {
+    background: #fff !important;
+    border-color: #d8d3c8 !important;
+    box-shadow: none !important;
+    padding: 7pt 9pt !important;
+    break-inside: avoid;
+  }
+  /* el badge de Meta no debe comerse media pagina en el PDF */
+  .cv-interactive figure.cv-card {
+    max-width: 200pt !important;
+    padding: 8pt !important;
+  }
+  .cv-interactive figure.cv-card img {
+    max-width: 130pt !important;
+    margin: 0 auto;
+  }
+  .cv-interactive .cv-placa {
+    padding: 3pt !important;
+  }
+  .cv-interactive .cv-producto-titulo {
+    font-size: 11.5pt !important;
+  }
+  /* casos: filas compactas de expediente */
+  .cv-interactive .cv-caso {
+    grid-template-columns: 40pt minmax(0, 1fr) !important;
+    gap: 8pt !important;
+    padding: 6pt 0 !important;
+    border-color: #d8d3c8 !important;
+    break-inside: avoid;
+  }
+  .cv-interactive .cv-caso-num {
+    font-size: 8.5pt !important;
+    padding-top: 1pt !important;
+    color: #57524a !important;
+  }
+  .cv-interactive .cv-caso-titulo {
+    font-size: 10.5pt !important;
+  }
+
+  /* chat = transcripcion estatica completa */
+  .cv-interactive .cv-chat-header {
+    font-size: 8pt !important;
+    padding-bottom: 4pt !important;
+    margin-bottom: 5pt !important;
+    border-bottom-color: #d8d3c8 !important;
+  }
+  .cv-interactive .cv-chat-body {
+    gap: 3pt !important;
+  }
+  .cv-interactive .cv-bubble {
+    font-size: 9pt !important;
+    max-width: 88%;
+    padding: 4pt 6pt !important;
+    color: #26221d !important;
+  }
+  .cv-interactive .cv-bubble-in {
+    background: #f2f0ea !important;
+    border-color: #d8d3c8 !important;
+  }
+  .cv-interactive .cv-bubble-ia {
+    background: #e7efe9 !important;
+    border-color: #cddecf !important;
+  }
+
+  /* accent invertido para impresion */
+  .cv-interactive .cv-dot {
+    background: #1b8a55 !important;
+  }
+  .cv-interactive .cv-kicker .cv-num,
+  .cv-interactive .cv-anio-hoy,
+  .cv-interactive .cv-ok {
+    color: #1b8a55 !important;
+  }
+  .cv-interactive .cv-hito-hoy {
+    border-color: #1b8a55 !important;
+  }
+  .cv-interactive a {
+    color: #1b8a55 !important;
+    text-decoration: none !important;
+  }
+  .cv-interactive .cv-email {
+    font-size: 12pt !important;
+    color: #1b8a55 !important;
+  }
+
+  /* textos secundarios, en tinta apagada */
+  .cv-interactive .cv-lead,
+  .cv-interactive .cv-bajada,
+  .cv-interactive .cv-texto,
+  .cv-interactive .cv-hito-detalle,
+  .cv-interactive .cv-edu,
+  .cv-interactive .cv-chip {
+    color: #3d382f !important;
+  }
+  .cv-interactive .cv-caption,
+  .cv-interactive .cv-anio,
+  .cv-interactive .cv-status,
+  .cv-interactive .cv-meta-row,
+  .cv-interactive .cv-stack-label,
+  .cv-interactive .cv-chat-header {
+    color: #57524a !important;
+  }
+  .cv-interactive .cv-hito-titulo,
+  .cv-interactive .cv-producto-titulo,
+  .cv-interactive .cv-caso-titulo,
+  .cv-interactive .cv-kicker {
+    color: #151310 !important;
+  }
+  .cv-interactive .cv-edu {
+    font-size: 9.5pt !important;
+    line-height: 1.6 !important;
+  }
+
+  /* timeline: lista vertical, filas compactas */
+  .cv-interactive .cv-linea {
+    border-color: #d8d3c8 !important;
+  }
+  .cv-interactive .cv-hito-row {
+    padding: 6pt 0 !important;
+    border-color: #d8d3c8 !important;
+    break-inside: avoid;
+    grid-template-columns: 56pt minmax(0, 1fr) auto !important;
+    gap: 4pt 12pt !important;
+  }
+  .cv-interactive .cv-hito-tag {
+    font-size: 7pt !important;
+    padding-top: 2pt !important;
+  }
+  .cv-interactive .cv-anio {
+    font-size: 10pt !important;
+  }
+  .cv-interactive .cv-hito-titulo {
+    font-size: 10.5pt !important;
+    margin-top: 0 !important;
+  }
+  .cv-interactive .cv-hito-detalle {
+    font-size: 9.5pt !important;
+    margin-top: 2pt !important;
+  }
+  .cv-interactive .cv-flyer {
+    margin-top: 4pt !important;
+  }
+  .cv-interactive .cv-flyer img {
+    width: 54px !important;
+  }
+
+  /* chips estaticas, flujo normal en columnas */
+  .cv-interactive .cv-chip {
+    background: #f6f4ef !important;
+    border-color: #d8d3c8 !important;
+    color: #3d382f !important;
+    font-size: 8pt !important;
+    padding: 3pt 5pt !important;
+    cursor: default;
+    position: static !important;
+    z-index: auto !important;
+  }
+  .cv-interactive .cv-stack-label {
+    font-size: 9pt !important;
+    margin-bottom: 4pt !important;
+  }
+  .cv-interactive .cv-stack-chips {
+    gap: 3pt !important;
+  }
+
+  /* footer compacto */
+  .cv-interactive .cv-footer-line {
+    font-size: 9pt !important;
   }
 }

@@ -40,7 +40,20 @@ try {
 
   const navegador = await chromium.launch();
   const pagina = await navegador.newPage();
-  await pagina.goto(`http://localhost:${PUERTO}/`, { waitUntil: "networkidle" });
+  // El PDF oficial es el CV clasico (/cv), disenado como una hoja de papel.
+  await pagina.goto(`http://localhost:${PUERTO}/cv`, { waitUntil: "networkidle" });
+  await pagina.waitForTimeout(600);
+
+  // El correo y el telefono viven ocultos tras botones "Mostrar ..." (no van
+  // en el HTML estatico para que los bots no los cosechen). En el PDF impreso
+  // si deben aparecer: se revelan con clic antes de imprimir.
+  for (const texto of ["Mostrar correo", "Mostrar teléfono", "Mostrar WhatsApp"]) {
+    const boton = pagina.locator(`button:has-text("${texto}")`);
+    if (await boton.count()) {
+      await boton.click();
+      await pagina.waitForTimeout(200);
+    }
+  }
 
   // Dentro del PDF un href relativo queda apuntando a localhost y no abre
   // nada. Hay que pasarlos todos al dominio real antes de imprimir.
@@ -53,9 +66,11 @@ try {
 
   await pagina.pdf({
     path: SALIDA,
-    format: "A4",
     printBackground: true,
-    margin: { top: "10mm", bottom: "10mm", left: "12mm", right: "12mm" },
+    // los margenes los define el @page del CSS (10mm 12mm); si se declaran
+    // aqui tambien, Chromium los SUMA y la hoja pierde ~15mm de alto.
+    preferCSSPageSize: true,
+    margin: { top: "0", bottom: "0", left: "0", right: "0" },
   });
   await navegador.close();
   console.log(`PDF generado en ${SALIDA}`);

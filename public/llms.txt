@@ -1,63 +1,118 @@
 # Lino Requena
 
-> Cofundador de VoxTi Labs (voxtilabs.cl). Desarrollador full stack chileno especializado en automatizaciones con IA, agentes e
-> infraestructura, con objetivo profesional en DevOps. Meta Tech Provider verificado.
+> Construyo productos que atienden y venden solos. Desarrollador full stack y cofundador de VoxTi Labs.
+> Hago IAxTi, VoxIA y SentryCore — y administro los servidores donde corren.
 > Santiago, Chile.
 
 ## Identidad
 
 - Nombre: Lino Requena
-- Rol: Cofundador de VoxTi Labs · Desarrollador Full Stack · Automatizaciones con IA · DevOps
+- Rol: Desarrollador full stack · Cofundador de VoxTi Labs
+- Origen: Venezuela · Vive en Santiago, Chile
 - Ubicación: Santiago, Chile
-- Correo: linitoo@icloud.com
-- Teléfono: +56 9 3702 9093
+- Contacto: por el formulario de contacto de https://www.liinoo.tech/ (sección Hablemos)
 - GitHub: https://github.com/LiinooRF
-- Acreditación: Meta Tech Provider verificado (integración oficial de WhatsApp Business API)
+- LinkedIn: https://www.linkedin.com/in/liinoo/
+- Sitio: https://www.liinoo.tech/
+- CV clásico: https://www.liinoo.tech/cv
+- CV en PDF: https://www.liinoo.tech/cv-lino-requena.pdf
+- Acreditación: Meta Tech Provider verificado
+- 3 productos en producción · 1 app en Google Play
 
-## Experiencia
+## Qué hago
 
-- **VoxTi Labs** (voxtilabs.cl, 2026 – presente) — Cofundador y desarrollador full stack.
-  Desarrolla VoxIA (vendido a la Municipalidad de Temuco, donde opera en el 800 100 650), IAxTi y
-  SentryCore (app publicada en Google Play). Despliegue continuo sobre VPS y servidores dedicados con Dokploy, Docker y Cloudflare.
-- **Agencia Palena** (agenciapalena.cl, 2026) — Especialista en Automatización con IA. Rediseño de flujos en n8n con IA,
-  integraciones entre CRM (Pipedrive) y canales de mensajería, landings con SEO/AEO.
-- **CITT · Duoc UC San Joaquín** (duoc.cl, 2026) — Líder de Track e Instructor del track de
-  Automatización con n8n + IA. Martes y jueves, CITT piso 8. Flyer: https://www.liinoo.tech/flyer-track-n8n.jpg
-- **Desarrollador full stack independiente** (2025 – presente) — Proyectos de punta a punta para pymes,
-  automatización y administración de servidores.
-- **PortalTerreno.com** (portalterreno.com, 2026) — Desarrollador de chatbots a medida para atención, seguimiento y captura de leads.
+Desarrollo productos completos: del problema del cliente al sistema funcionando y al
+servidor donde corre. En VoxTi Labs hicimos IAxTi, VoxIA y SentryCore, tres productos
+hoy en producción con clientes reales. Además de escribir el código, levanto la
+infraestructura: VPS y servidores dedicados, Docker, CI/CD, Cloudflare y monitoreo.
+Meta Tech Provider verificado.
+
+Meta Tech Provider: proveedor tecnológico acreditado por Meta para integrar WhatsApp
+Business API de forma oficial.
+
+## Productos
+
+Lo que hicimos en VoxTi Labs y está operando hoy.
+
+- **IAxTi** (https://iaxti.cl) — Tu propia IA para el WhatsApp del negocio. Le cargas el
+  catálogo y la agenda, y ella responde, agenda y te pasa la conversación cuando algo se
+  le escapa. Adentro corre una IA de verdad — no un chatbot de respuestas fijas — con
+  integración oficial de Meta. Un plan: $79.990 + IVA al mes, 500 conversaciones,
+  prueba de 14 días.
+  Demo — así atiende IAxTi el WhatsApp de una pyme:
+  1. "Hola, hacen revisión técnica? Tengo una e-bike"
+  2. "Sí. Revisión técnica e-bike: $34.990, incluye lavado y ajuste de frenos. Esta semana
+     tengo jueves 10:15 o viernes 16:00"
+  3. "Jueves mejor"
+  4. "Listo, agendada para el jueves a las 10:15. Te llega la confirmación por acá y un
+     recordatorio la mañana anterior"
+- **VoxIA** (https://voxtilabs.cl) — Voz humana automatizada que llama al contacto apenas
+  entra el lead. Opera hoy en el número público de atención de una municipalidad regional
+  y en una inmobiliaria, con el seguimiento de cada llamada sincronizado a su CRM.
+- **SentryCore** (https://sentry.voxtilabs.cl) — Rondas de guardias con NFC y GPS: el
+  guardia acerca el teléfono a la etiqueta de cada punto, el recorrido queda registrado y
+  el informe con mapa sale solo. App del guardia en Google Play, panel del supervisor en
+  el navegador, aislamiento entre empresas en la base de datos y alineado con la Ley 21.719.
+  Google Play: https://play.google.com/store/apps/details?id=com.voxtilabs.sentrycore
+
+## Mi historia
+
+- **2022 — Desarrollo Web Full Stack.** Coderhouse. Mi primer título formal: de scripts
+  sueltos a proyectos enteros.
+- **2025 — Independiente.** Proyectos de punta a punta para pymes: bots de WhatsApp y
+  Telegram, automatizaciones, landings y los primeros servidores propios.
+- **2026 — Automatización con IA en agencia.** Flujos n8n potenciados con IA,
+  integraciones de CRM y landings optimizadas para buscadores y para IA (SEO/AEO).
+- **2026 — Líder de Track · CITT Duoc UC.** Diseñé y dicté el track de Automatización con
+  n8n + IA: clases, material propio y proyectos acompañados.
+  Flyer del track: https://www.liinoo.tech/flyer-track-n8n.jpg
+- **HOY — Cofundador · VoxTi Labs.** IAxTi, VoxIA y SentryCore en producción,
+  infraestructura propia y Meta Tech Provider.
+
+### Educación
+
+- Ingeniería Informática · Duoc UC — 2º año en curso
+- Desarrollo Web Full Stack · Coderhouse · 2022
 
 ## Proyectos
 
-- **VoxIA** (voxtilabs.cl) — Voz humana automatizada que llama al contacto apenas entra. Vendido a la
-  Municipalidad de Temuco, donde opera en el número 800 100 650. También en producción en
-  Inmobiliaria Segura, con el seguimiento sincronizado a Pipedrive.
-- **IAxTi** (iaxti.cl) — CRM omnicanal con IA que atiende, da seguimiento y cierra ventas 24/7. Hecho para pymes
-  por una pyme, sobre WhatsApp Business API oficial.
-- **SentryCore** — Software de rondas de guardias con NFC y GPS para seguridad privada: cada punto se
-  marca con NFC, el recorrido queda registrado y el informe con mapa sale solo. App del guardia publicada
-  en Google Play (com.voxtilabs.sentrycore) y panel web del supervisor. Preparado para la Ley 21.719.
-  https://sentry.voxtilabs.cl
-- **Landings con SEO/AEO** — Sitios de captación optimizados para buscadores y motores de respuesta con IA.
+Cosas sueltas que también salieron de estas manos.
 
-## Stack técnico
+- **Flujos de leads · Inmobiliaria Segura** — Bot de WhatsApp con IA que atiende,
+  califica y agenda; aviso al broker dentro de la ventana de 24 horas y estadística
+  por broker, día por día.
+  Stack: WhatsApp Business API · Chatwoot · n8n · Pipedrive
+- **Automatizaciones de CRM · PortalTerreno.com** — Automatizaciones sobre Pipedrive y
+  HubSpot que llevan el lead de la primera consulta al cierre, con chatbots que
+  responden teniendo el contexto completo del cliente.
+  Stack: Pipedrive · HubSpot · n8n · WhatsApp Business API
+- **Landings SEO/AEO · Agencia Palena** — Páginas que captan tanto desde Google como
+  desde ChatGPT y Perplexity: llms.txt, datos estructurados y contenido pensado para
+  agentes.
+  Stack: Astro · Schema.org · Vercel
+- **Infraestructura y observabilidad** — Los servidores donde vive todo: VPS y
+  dedicados, Docker, Dokploy, CI/CD y Cloudflare, con Sentry y Grafana vigilando cada
+  despliegue.
+  Stack: Linux · Docker · Dokploy · Sentry · Grafana
 
-- DevOps e infraestructura: VPS, servidores dedicados, SysAdmin Linux, Docker, Dokploy, CI/CD,
-  Nginx, Traefik, Cloudflare (firewall, DNS, WAF), Vercel
-- Observabilidad: Sentry, Grafana, monitoreo y alertas, healthchecks
-- IA y agentes: agentes de IA, Vercel AI SDK, OpenRouter, integración de LLMs, n8n,
-  automatización de voz, prompting aplicado
-- Bases de datos: PostgreSQL, Oracle, Redis, Supabase, SQL Server
-- Lenguajes y frameworks: TypeScript, Python, Java, Node.js, React, Tailwind CSS
-- Integraciones: WhatsApp Business API, APIs de Meta, Telegram, Chatwoot, Pipedrive, Mailgun
-- Web y posicionamiento: SEO, AEO, landings de conversión, WordPress, HTML/CSS
+## Stack
 
-## Formación
+- Infraestructura: VPS, Docker, Dokploy, CI/CD, Nginx, Traefik, Cloudflare, Vercel, Linux
+- IA y agentes: Vercel AI SDK, Gemini ADK, OpenRouter, n8n, Agentes LLM,
+  Voz automatizada, Prompting aplicado
+- Observabilidad: Sentry, Grafana, Monitoreo y alertas, Healthchecks
+- Bases de datos: PostgreSQL, Oracle, SQL Server, Redis, Supabase
+- Lenguajes: TypeScript, Node.js, React, Python, Java, Tailwind CSS
+- Integraciones: WhatsApp Business API, APIs de Meta, Telegram, Chatwoot, Pipedrive,
+  Mailgun
+- Web y ads: SEO, AEO, Meta Ads (Instagram/Facebook), WordPress, HTML/CSS
 
-- Ingeniería Informática — Duoc UC (2º año en curso)
-- Desarrollo Web Full Stack — Coderhouse (2022)
+## Hablemos
 
-## Idiomas
+Para trabajo, proyectos o una conversación sobre automatizaciones, escribime:
+el correo se muestra con un clic en la sección contacto del sitio.
 
-- Español: nativo
-- Inglés: básico
+- GitHub: https://github.com/LiinooRF
+- LinkedIn: https://www.linkedin.com/in/liinoo/
+
+Santiago, Chile.
