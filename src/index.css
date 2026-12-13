@@ -470,11 +470,17 @@ html[data-theme="light"] .cv-interactive .cv-btn-primary:hover {
   color: var(--cv-accent-text);
 }
 
+/* el bloque nocturno del pie del hero: escena + banderas comparten la
+   misma noche (el fondo sigue el tono del piso de racks de la escena) */
+.cv-interactive .cv-escena-wrap {
+  background: #12100c;
+}
+
 /* las banderas ondeando, pie del hero */
 .cv-interactive .cv-banderas {
   max-width: 540px;
-  margin: 14px auto 0;
-  padding: 0 24px;
+  margin: 0 auto;
+  padding: 26px 24px 28px;
 }
 .cv-interactive .cv-banderas canvas {
   display: block;
@@ -483,6 +489,8 @@ html[data-theme="light"] .cv-interactive .cv-btn-primary:hover {
 .cv-interactive .cv-banderas .cv-caption {
   margin-top: 4px;
   text-align: center;
+  /* vive sobre la franja nocturna, en ambos temas */
+  color: rgba(240, 234, 222, 0.55);
 }
 
 /* luciernagas pixel sobre la escena del hero (canvas overlay propio) */
@@ -505,15 +513,13 @@ html[data-theme="light"] .cv-interactive .cv-btn-primary:hover {
 .cv-interactive .cv-marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: cv-marquee 34s linear infinite;
-}
-.cv-interactive .cv-marquee:hover .cv-marquee-track,
-.cv-interactive .cv-marquee:focus-within .cv-marquee-track {
-  animation-play-state: paused;
 }
 .cv-interactive .cv-marquee-copy {
   display: flex;
   align-items: center;
+  gap: 32px;
   white-space: nowrap;
   padding-right: 32px;
 }

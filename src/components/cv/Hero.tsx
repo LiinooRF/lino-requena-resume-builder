@@ -99,7 +99,7 @@ const Hero = () => {
 
       {/* Santiago al anochecer y las dos banderas ondeando, dibujados por
           codigo. Fuera del PDF (allí manda el texto). */}
-      <div className="relative w-full cv-print-hide">
+      <div className="cv-escena-wrap relative w-full cv-print-hide">
         <PixelScene />
         <Banderas />
         <Luciernagas />
