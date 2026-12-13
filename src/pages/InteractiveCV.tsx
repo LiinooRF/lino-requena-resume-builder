@@ -40,8 +40,51 @@ const InteractiveCV = () => {
     };
     document.addEventListener("click", alClic);
 
+    // Tinte de los bordes de iOS: Safari 26 pinta su barra y la zona de la
+    // home indicator con el fondo del documento (la meta theme-color ya no
+    // le alcanza). Funde ese fondo hacia el verde de la losa en el ultimo
+    // viewport de scroll, para que el pie del CV llegue limpio al borde.
+    const metaTema = document.querySelector('meta[name="theme-color"]');
+    const BASE: Record<string, string> = { dark: "#151310", light: "#f4f1e9" };
+    const VERDE = "#25d366";
+    const canal = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+    const mezcla = (a: string, b: string, t: number) =>
+      "#" +
+      [1, 3, 5]
+        .map((i) =>
+          Math.round(canal(a, i) + (canal(b, i) - canal(a, i)) * t)
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("");
+    let rafTinte = 0;
+    const aplicaTinte = (color: string) => {
+      document.documentElement.style.backgroundColor = color;
+      document.body.style.backgroundColor = color;
+      metaTema?.setAttribute("content", color);
+    };
+    const colorBase = () =>
+      BASE[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
+    const alScrollTinte = () => {
+      if (rafTinte) return;
+      rafTinte = requestAnimationFrame(() => {
+        rafTinte = 0;
+        const resta =
+          document.documentElement.scrollHeight -
+          window.innerHeight -
+          window.scrollY;
+        const t = Math.min(1, Math.max(0, 1 - resta / window.innerHeight));
+        aplicaTinte(mezcla(colorBase(), VERDE, t));
+      });
+    };
+    window.addEventListener("scroll", alScrollTinte, { passive: true });
+    alScrollTinte();
+
     return () => {
       document.removeEventListener("click", alClic);
+      document.removeEventListener("scroll", alScrollTinte);
+      if (rafTinte) cancelAnimationFrame(rafTinte);
+      aplicaTinte(colorBase());
       setLenis(null);
       html.style.scrollBehavior = "";
     };
