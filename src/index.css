@@ -485,6 +485,70 @@ html[data-theme="light"] .cv-interactive .cv-btn-primary:hover {
   text-align: center;
 }
 
+/* luciernagas pixel sobre la escena del hero (canvas overlay propio) */
+.cv-interactive .cv-luciernagas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* cinta continua con lo que corre en produccion (ver marquee-items.ts):
+   una sola animacion CSS, dos copias del contenido para el loop */
+.cv-interactive .cv-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--cv-line);
+  border-bottom: 1px solid var(--cv-line);
+  padding: 11px 0;
+}
+.cv-interactive .cv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cv-marquee 34s linear infinite;
+}
+.cv-interactive .cv-marquee:hover .cv-marquee-track,
+.cv-interactive .cv-marquee:focus-within .cv-marquee-track {
+  animation-play-state: paused;
+}
+.cv-interactive .cv-marquee-copy {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding-right: 32px;
+}
+.cv-interactive .cv-marquee-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--cv-muted);
+}
+.cv-interactive .cv-marquee-copy i {
+  width: 6px;
+  height: 6px;
+  background: var(--cv-accent);
+  flex: none;
+  opacity: 0.9;
+}
+@keyframes cv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-interactive .cv-marquee {
+    overflow-x: auto; /* quieta, pero se puede arrastrar con el dedo */
+  }
+  .cv-interactive .cv-marquee-track {
+    animation: none;
+  }
+  .cv-interactive .cv-marquee-copy[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* el fantasmita: acompana toda la pagina, mira al cursor, celebra el clic.
    Sobre la losa verde del footer se dibuja en tinta (ver Fantasmita.tsx). */
 .cv-interactive .cv-fantasmita {

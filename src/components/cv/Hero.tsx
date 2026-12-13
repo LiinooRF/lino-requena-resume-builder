@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
 import PixelScene from "./PixelScene";
 import Banderas from "./Banderas";
+import Luciernagas from "./Luciernagas";
 
 // Las palabras del chip rotan en pantalla. En el PDF queda la frase completa
 // (el chip se oculta y entra un span de impresión) y con
@@ -98,9 +99,10 @@ const Hero = () => {
 
       {/* Santiago al anochecer y las dos banderas ondeando, dibujados por
           codigo. Fuera del PDF (allí manda el texto). */}
-      <div className="w-full cv-print-hide">
+      <div className="relative w-full cv-print-hide">
         <PixelScene />
         <Banderas />
+        <Luciernagas />
       </div>
     </header>
   );

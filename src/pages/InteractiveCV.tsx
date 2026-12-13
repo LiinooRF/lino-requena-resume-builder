@@ -10,6 +10,7 @@ import Proyectos from "@/components/cv/Proyectos";
 import Stack from "@/components/cv/Stack";
 import Contacto from "@/components/cv/Contacto";
 import Footer from "@/components/cv/Footer";
+import Marquee from "@/components/cv/Marquee";
 import Fantasmita from "@/components/cv/Fantasmita";
 import { setLenis, scrollSuave } from "@/lib/scroll-suave";
 
@@ -51,6 +52,7 @@ const InteractiveCV = () => {
       <CVNav />
       <main>
         <Hero />
+        <Marquee />
         <QueHago />
         <Productos />
         <Historia />
