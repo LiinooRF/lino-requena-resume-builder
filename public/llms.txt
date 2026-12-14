@@ -1,13 +1,13 @@
 # Lino Requena
 
-> Construyo productos que atienden y venden solos. Desarrollador full stack y cofundador de VoxTi Labs.
-> Hago IAxTi, VoxIA y SentryCore — y administro los servidores donde corren.
+> Desarrollador de software especializado en agentes de IA y workflows. Cofundador de VoxTi Labs.
+> TypeScript, Node.js, React, Python, Java y AWS. Hago IAxTi, VoxIA y SentryCore.
 > Santiago, Chile.
 
 ## Identidad
 
 - Nombre: Lino Requena
-- Rol: Desarrollador full stack · Cofundador de VoxTi Labs
+- Rol: Desarrollador de software · Agentes de IA y workflows · Cofundador de VoxTi Labs
 - Origen: Venezuela · Vive en Santiago, Chile
 - Ubicación: Santiago, Chile
 - Contacto: por el formulario de contacto de https://www.liinoo.tech/ (sección Hablemos)

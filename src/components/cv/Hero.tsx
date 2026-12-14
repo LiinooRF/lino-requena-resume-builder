@@ -49,9 +49,9 @@ const Hero = () => {
           </p>
 
           <p className="cv-hero-sub">
-            Venezolano en Chile. Desarrollador full stack y cofundador de VoxTi
-            Labs. Hago IAxTi, VoxIA y SentryCore — y administro los servidores
-            donde corren.{" "}
+            Venezolano en Chile. Desarrollador de software especializado en
+            agentes de IA y workflows, y cofundador de VoxTi Labs. Hago IAxTi,
+            VoxIA y SentryCore.{" "}
             <span className="cv-print-hide">Voy con todo hacia DevOps.</span>
           </p>
 

@@ -4,6 +4,18 @@ import { RevealSection } from "./Reveal";
 
 const GRUPOS: { label: string; clase: string; items: string[] }[] = [
   {
+    label: "Lenguajes",
+    clase: "cv-stack-lang",
+    items: [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "Python",
+      "Java",
+      "Tailwind CSS",
+    ],
+  },
+  {
     label: "Infraestructura",
     clase: "cv-stack-inf",
     items: [
@@ -41,18 +53,6 @@ const GRUPOS: { label: string; clase: string; items: string[] }[] = [
     label: "Bases de datos",
     clase: "cv-stack-db",
     items: ["PostgreSQL", "Oracle", "SQL Server", "Redis", "Supabase"],
-  },
-  {
-    label: "Lenguajes",
-    clase: "cv-stack-lang",
-    items: [
-      "TypeScript",
-      "Node.js",
-      "React",
-      "Python",
-      "Java",
-      "Tailwind CSS",
-    ],
   },
   {
     label: "Integraciones",

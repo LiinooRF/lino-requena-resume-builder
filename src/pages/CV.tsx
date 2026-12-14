@@ -124,6 +124,10 @@ const projects: Project[] = [
 
 const skills = [
   {
+    label: "Lenguajes & Frameworks",
+    items: ["TypeScript", "Python", "Java", "Node.js", "React", "Tailwind CSS"],
+  },
+  {
     label: "DevOps & Infraestructura",
     items: [
       "VPS",
@@ -158,10 +162,6 @@ const skills = [
   {
     label: "Bases de datos",
     items: ["PostgreSQL", "Oracle", "Redis", "Supabase", "SQL Server"],
-  },
-  {
-    label: "Lenguajes & Frameworks",
-    items: ["TypeScript", "Python", "Java", "Node.js", "React", "Tailwind CSS"],
   },
   {
     label: "Integraciones",
@@ -247,7 +247,7 @@ const CV = () => {
             Lino Requena
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground cv-subtitle">
-            Cofundador de VoxTi Labs · Full Stack · Automatizaciones con IA · DevOps
+            Desarrollador de software · Agentes de IA y workflows · Cofundador de VoxTi Labs
           </p>
 
           {/* Meta Tech Provider — bloque destacado */}
@@ -312,13 +312,12 @@ const CV = () => {
             Perfil profesional
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Construyo productos que contactan, atienden y venden solos, y la infraestructura donde corren.
-            Cofundador de <strong className="text-foreground font-semibold">VoxTi Labs</strong>, donde creé{" "}
+            Desarrollador de software especializado en agentes de IA y workflows. Trabajo con TypeScript,
+            Node.js, React, Python y Java, y despliego en AWS y en servidores propios. Cofundador de <strong className="text-foreground font-semibold">VoxTi Labs</strong>, donde creé{" "}
             <strong className="text-foreground font-semibold">VoxIA</strong> —voz humana automatizada que llama al
             lead apenas entra— e <strong className="text-foreground font-semibold">IAxTi</strong>, un CRM omnicanal
-            con IA que atiende 24/7, hecho para pymes por una pyme. No solo escribo el código: administro los
-            servidores donde vive, con VPS y servidores dedicados, Docker, Dokploy, CI/CD, Cloudflare y Sentry.
-            Eso es lo que me lleva hacia{" "}
+            con IA que atiende 24/7, hecho para pymes por una pyme. También administro la infraestructura
+            donde corre, y voy hacia{" "}
             <strong className="text-foreground font-semibold">DevOps</strong>. Líder de Track de Automatización
             con n8n + IA en el CITT de Duoc UC.{" "}
             <strong className="text-foreground font-semibold">Meta Tech Provider verificado</strong>.

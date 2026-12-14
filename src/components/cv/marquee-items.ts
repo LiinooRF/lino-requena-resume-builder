@@ -6,12 +6,14 @@ const ITEMS = [
   "WhatsApp Business API",
   "Meta Tech Provider",
   "Google Play",
-  "Docker",
-  "Dokploy",
-  "Cloudflare",
+  "TypeScript",
+  "Node.js",
+  "React",
+  "Python",
+  "Java",
+  "AWS",
   "PostgreSQL",
   "n8n",
-  "CI/CD",
 ];
 
 export default ITEMS;

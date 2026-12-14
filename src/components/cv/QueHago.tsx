@@ -14,12 +14,12 @@ const QueHago = () => (
         <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-10 lg:gap-16 items-start mt-10">
           <div>
             <p className="cv-lead">
-              Desarrollo productos completos: del problema del cliente al
-              sistema funcionando y al servidor donde corre. En VoxTi Labs
-              hicimos IAxTi, VoxIA y SentryCore, tres productos hoy en
-              producción con clientes reales. Además de escribir el código,
-              levanto la infraestructura: VPS y servidores dedicados, Docker,
-              CI/CD, Cloudflare y monitoreo. Meta Tech Provider verificado.
+              Desarrollo software con agentes de IA y workflows: del problema
+              del cliente al sistema funcionando en producción. Trabajo con
+              TypeScript, Node.js, React, Python y Java, y despliego en AWS y
+              en servidores propios. En VoxTi Labs hicimos IAxTi, VoxIA y
+              SentryCore, tres productos hoy en producción con clientes reales.
+              Meta Tech Provider verificado.
             </p>
 
             <p className="cv-objetivo cv-print-hide">
