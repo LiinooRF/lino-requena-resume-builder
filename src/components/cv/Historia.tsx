@@ -37,9 +37,9 @@ const HITOS: Hito[] = [
   },
   {
     anio: "2026",
-    titulo: "Automatización con IA en agencia",
+    titulo: "Automatización e infraestructura · Agencia Palena",
     detalle:
-      "Flujos n8n potenciados con IA, integraciones de CRM y landings optimizadas para buscadores y para IA (SEO/AEO).",
+      "Con el equipo automatizo la operación de los clientes con n8n e IA, conecto su CRM con WhatsApp y otras APIs, hago landings de captación y mantengo los servidores donde corre todo: Linux, Docker, despliegues y monitoreo.",
     tag: "Agencia",
   },
   {

@@ -40,14 +40,15 @@ const experience: Job[] = [
     ],
   },
   {
-    role: "Especialista en Automatización con IA",
+    role: "Automatización con IA e Infraestructura",
     org: "Agencia Palena",
     orgUrl: "https://agenciapalena.cl",
     period: "2026",
     bullets: [
-      "Rediseñé flujos en n8n potenciados con IA para sacarle trabajo manual a la operación de los clientes.",
-      "Conecté CRM (Pipedrive), canales de mensajería y APIs de terceros en un solo circuito.",
-      "Construí landings de captación optimizadas para buscadores y para IA (SEO/AEO).",
+      "Junto al equipo armo flujos en n8n con IA que reemplazan las tareas repetitivas de la operación de cada cliente.",
+      "Integro CRM como Pipedrive con WhatsApp, correo y APIs externas para que el dato pase solo de un sistema a otro.",
+      "Desarrollo landings que captan clientes desde Google y desde asistentes de IA (SEO/AEO).",
+      "Me encargo de los servidores donde corre todo: Linux, Docker, despliegues y monitoreo, del lado SysAdmin y DevOps.",
     ],
   },
   {

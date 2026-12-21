@@ -61,8 +61,10 @@ Lo que hicimos en VoxTi Labs y está operando hoy.
   sueltos a proyectos enteros.
 - **2025 — Independiente.** Proyectos de punta a punta para pymes: bots de WhatsApp y
   Telegram, automatizaciones, landings y los primeros servidores propios.
-- **2026 — Automatización con IA en agencia.** Flujos n8n potenciados con IA,
-  integraciones de CRM y landings optimizadas para buscadores y para IA (SEO/AEO).
+- **2026 — Automatización e infraestructura · Agencia Palena.** Con el equipo automatizo
+  la operación de los clientes con n8n e IA, conecto su CRM con WhatsApp y otras APIs,
+  hago landings de captación (SEO/AEO) y mantengo los servidores donde corre todo:
+  Linux, Docker, despliegues y monitoreo (SysAdmin / DevOps).
 - **2026 — Líder de Track · CITT Duoc UC.** Diseñé y dicté el track de Automatización con
   n8n + IA: clases, material propio y proyectos acompañados.
   Flyer del track: https://www.liinoo.tech/flyer-track-n8n.jpg
